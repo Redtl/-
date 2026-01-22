@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команды</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: titleGlow 3s infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 3px;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 5px 15px rgba(255, 126, 95, 0.5);
+            }
+            100% {
+                text-shadow: 0 5px 25px rgba(254, 180, 123, 0.8);
+            }
+        }
+
+        /* Стиль для списка команд */
+        .commands-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .command-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-30px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            cursor: pointer;
+        }
+
+        .command-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .command-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .command-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .command-item:hover::before {
+            left: 100%;
+        }
+
+        .command-icon {
+            font-size: 2.8rem;
+            min-width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #4cc9f0, #4361ee);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+        }
+
+        .command-item:hover .command-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(76, 201, 240, 0.5);
+        }
+
+        .command-content {
+            flex: 1;
+        }
+
+        .command-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .command-text {
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4cc9f0;
+            word-break: break-word;
+            font-weight: 500;
+            color: #feb47b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        .command-item:hover .command-text {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .command-text::before {
+            content: "!";
+            color: #ff7e5f;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* Индикатор копирования */
+        .copy-indicator {
+            position: absolute;
+            top: 50%;
+            right: -40px;
+            transform: translateY(-50%);
+            background: #4ade80;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 10px rgba(74, 222, 128, 0.3);
+            z-index: 10;
+        }
+
+        .copy-indicator.show {
+            opacity: 1;
+            right: 20px;
+        }
+
+        .command-index {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.3);
+            min-width: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .command-item:hover .command-index {
+            color: #ff7e5f;
+            transform: scale(1.2);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 25px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Эффект парящих частиц */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Адаптивность для списка */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .command-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 25px 20px;
+            }
+            
+            .command-index {
+                order: -1;
+                min-width: auto;
+            }
+            
+            .command-icon {
+                min-width: 60px;
+                height: 60px;
+                font-size: 2.2rem;
+            }
+            
+            .command-name {
+                font-size: 1.6rem;
+            }
+            
+            .command-text {
+                font-size: 1.3rem;
+                padding: 12px 18px;
+            }
+            
+            .copy-indicator {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .copy-indicator.show {
+                right: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h1::after {
+                width: 120px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .command-item {
+                padding: 20px 15px;
+                gap: 15px;
+            }
+            
+            .command-name {
+                font-size: 1.5rem;
+            }
+            
+            .command-text {
+                font-size: 1.2rem;
+                padding: 10px 15px;
+            }
+            
+            .command-icon {
+                min-width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Парящие частицы -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-list-alt"></i> Команды</h1>
+        </header>
+        
+        <main>
+            <div class="commands-list" id="commandsList">
+                <!-- Команды будут добавляться через JavaScript -->
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2023 Список команд | Кликните на команду, чтобы скопировать</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные команд
+        const commands = [
+            { name: "Тома", command: "10 000 лет", icon: "fas fa-crown", color: "#ff7e5f" },
+            { name: "Марта", command: "шовнем", icon: "fas fa-star", color: "#feb47b" },
+            { name: "Илья", command: "дрын", icon: "fas fa-bolt", color: "#4cc9f0" },
+            { name: "Олежа", command: "мне нужна", icon: "fas fa-gem", color: "#9d4edd" },
+            { name: "Рус", command: "огни видать", icon: "fas fa-fire", color: "#ff6b6b" }
+        ];
+
+        // Функция для создания парящих частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Случайная позиция и размер
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.width = `${Math.random() * 4 + 2}px`;
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = `rgba(255, 255, 255, ${Math.random() * 0.3 + 0.1})`;
+                
+                // Случайная анимация
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Функция для копирования текста
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (err) {
+                // Fallback для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                const success = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                return success;
+            }
+        }
+
+        // Функция для создания списка команд
+        function createCommandList() {
+            const container = document.getElementById('commandsList');
+            
+            commands.forEach((cmd, index) => {
+                const item = document.createElement('div');
+                item.className = 'command-item';
+                
+                // Уникальный цвет для каждого элемента
+                item.style.borderLeft = `4px solid ${cmd.color}`;
+                
+                // Задержка анимации для каждого элемента
+                item.style.animationDelay = `${index * 0.15}s`;
+                
+                item.innerHTML = `
+                    <div class="command-index">${index + 1}</div>
+                    <div class="command-icon" style="background: linear-gradient(45deg, ${cmd.color}, #${parseInt(cmd.color.slice(1), 16) + 0x333333})">
+                        <i class="${cmd.icon}"></i>
+                    </div>
+                    <div class="command-content">
+                        <h3 class="command-name">${cmd.name}</h3>
+                        <div class="command-text" style="border-left-color: ${cmd.color}">
+                            ${cmd.command}
+                            <div class="copy-indicator">Скопировано!</div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+                
+                // Активация анимации появления с задержкой
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, 100 + index * 150);
+                
+                // Обработчик клика для копирования команды
+                item.addEventListener('click', async function(e) {
+                    // Получаем текст команды с восклицательным знаком
+                    const commandText = `!${cmd.command}`;
+                    
+                    // Пытаемся скопировать в буфер обмена
+                    const success = await copyToClipboard(commandText);
+                    
+                    if (success) {
+                        // Визуальная обратная связь
+                        const commandTextElement = this.querySelector('.command-text');
+                        const copyIndicator = this.querySelector('.copy-indicator');
+                        
+                        // Эффект пульсации
+                        this.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 200);
+                        
+                        // Показываем индикатор копирования
+                        copyIndicator.classList.add('show');
+                        
+                        // Временное изменение иконки
+                        const icon = this.querySelector('.command-icon i');
+                        const originalIcon = icon.className;
+                        icon.className = 'fas fa-check';
+                        
+                        setTimeout(() => {
+                            copyIndicator.classList.remove('show');
+                            icon.className = originalIcon;
+                        }, 1500);
+                    } else {
+                        // Если копирование не удалось
+                        alert(`Не удалось скопировать команду: ${commandText}`);
+                    }
+                });
+            });
+        }
+
+        // Создаем частицы и список команд после загрузки страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createCommandList();
+        });
+
+        // Эффект параллакса для элементов списка при движении мыши
+        document.addEventListener('mousemove', (e) => {
+            const items = document.querySelectorAll('.command-item');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            items.forEach((item, index) => {
+                const speed = (index + 1) * 0.2;
+                const x = (mouseX * speed * 5);
+                const y = (mouseY * speed * 5);
+                
+                // Только для элементов, у которых уже есть класс visible
+                if (item.classList.contains('visible') && !item.querySelector('.copy-indicator.show')) {
+                    item.style.transform = `translateX(${x}px) translateY(${y}px)`;
+                }
+            });
+        });
+
+        // Возвращаем элементы в исходное положение, когда мышь покидает окно
+        document.addEventListener('mouseleave', () => {
+            const items = document.querySelectorAll('.command-item');
+            items.forEach(item => {
+                if (item.classList.contains('visible') && !item.querySelector('.copy-indicator.show')) {
+                    item.style.transform = 'translateX(0) translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
